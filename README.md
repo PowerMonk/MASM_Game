@@ -1,13 +1,18 @@
-# Astro with Tailwind
+## About the Project
 
-```sh
-pnpm create astro@latest -- --template with-tailwindcss
-```
+This project is an educational web application called **8086 Interactive Trainer – Master the 8086 Architecture**. It is designed to teach students about the general-purpose registers of the Intel 8086 processor and basic MASM instructions through interactive lessons and exercises.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/with-tailwindcss)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/with-tailwindcss)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/with-tailwindcss/devcontainer.json)
+### Features:
 
-Astro comes with [Tailwind](https://tailwindcss.com) support out of the box. This example showcases how to style your Astro project with Tailwind.
+- **Bilingual Support**: Switch between Spanish and English.
+- **Interactive Lessons**: Learn about registers (AX, BX, CX, DX) and instructions (MOV, ADD, SUB, INC, DEC).
+- **Practice Lab**: Solve exercises like token arrangement, multiple choice, and result prediction.
+- **Modern Design**: Built with Astro and TailwindCSS for a clean, academic interface.
 
-For complete setup instructions, please see our [Tailwind Styling Guide](https://docs.astro.build/en/guides/styling/#tailwind).
+### Technical Details:
+
+- **Framework**: Astro
+- **Styling**: TailwindCSS
+- **Logic**: TypeScript
+- **No Backend**: Fully client-side application
+- **Accessibility**: High contrast, focus states, and proper labeling
