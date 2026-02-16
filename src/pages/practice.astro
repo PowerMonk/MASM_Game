@@ -590,7 +590,7 @@ import Layout from "../layouts/Layout.astro";
       const handleCheck = () => {
         if (answered) return;
         const userAnswer = parseHexAnswer(input.value);
-        const correctAnswer = exercise.correctAnswer.toUpperCase();
+        const correctAnswer = exercise.correctAnswer;
         if (userAnswer === correctAnswer) {
           input.classList.remove("border-slate-700");
           input.classList.add("border-emerald-500");
