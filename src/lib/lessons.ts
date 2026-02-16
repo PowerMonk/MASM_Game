@@ -175,7 +175,8 @@ MOV BX, AX    ; BX = 0005h (copies AX into BX)`,
         "ADD modifies processor flags: Carry Flag (CF), Zero Flag (ZF), Sign Flag (SF), and Overflow Flag (OF), among others.",
       ],
     },
-    codeExample: `MOV AX, 0003h   ; AX = 0003h
+    codeExample: `
+MOV AX, 0003h   ; AX = 0003h
 ADD AX, 0005h   ; AX = 0003h + 0005h = 0008h`,
     codeExplanation: {
       es: "Se carga 0003h en AX. ADD suma 0005h al contenido de AX. El resultado 0008h se almacena en AX.",
