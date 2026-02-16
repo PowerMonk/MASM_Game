@@ -1,12 +1,12 @@
 ---
-import '../styles/global.css';
-import Navbar from '../components/Navbar.astro';
+import "../styles/global.css";
+import Navbar from "../components/Navbar.astro";
 
 interface Props {
   title?: string;
 }
 
-const { title = '8086 Interactive Trainer' } = Astro.props;
+const { title = "8086 Interactive Trainer" } = Astro.props;
 ---
 
 <html lang="es">
@@ -29,45 +29,47 @@ const { title = '8086 Interactive Trainer' } = Astro.props;
     </main>
 
     <script>
-      import { translations, type Language } from '../i18n/translations';
+      import { translations, type Language } from "../i18n/translations";
 
       function getCurrentLang(): Language {
-        return (localStorage.getItem('lang') as Language) || 'es';
+        return (localStorage.getItem("lang") as Language) || "es";
       }
 
       function applyTranslations(): void {
         const lang = getCurrentLang();
 
-        document.querySelectorAll('[data-i18n]').forEach((el) => {
-          const key = el.getAttribute('data-i18n')!;
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n")!;
           const translation = translations[lang]?.[key];
           if (translation) {
             el.textContent = translation;
           }
         });
 
-        document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
-          const key = el.getAttribute('data-i18n-placeholder')!;
+        document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+          const key = el.getAttribute("data-i18n-placeholder")!;
           const translation = translations[lang]?.[key];
           if (translation && el instanceof HTMLInputElement) {
             el.placeholder = translation;
           }
         });
 
-        const toggle = document.getElementById('lang-toggle');
+        const toggle = document.getElementById("lang-toggle");
         if (toggle) {
-          toggle.textContent = lang === 'es' ? 'EN' : 'ES';
+          toggle.textContent = lang === "es" ? "EN" : "ES";
         }
 
         document.documentElement.lang = lang;
 
-        window.dispatchEvent(new CustomEvent('langchange', { detail: { lang } }));
+        window.dispatchEvent(
+          new CustomEvent("langchange", { detail: { lang } }),
+        );
       }
 
-      document.getElementById('lang-toggle')?.addEventListener('click', () => {
+      document.getElementById("lang-toggle")?.addEventListener("click", () => {
         const current = getCurrentLang();
-        const newLang: Language = current === 'es' ? 'en' : 'es';
-        localStorage.setItem('lang', newLang);
+        const newLang: Language = current === "es" ? "en" : "es";
+        localStorage.setItem("lang", newLang);
         applyTranslations();
       });
 

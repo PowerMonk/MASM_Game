@@ -1,12 +1,14 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import { lessons } from '../lib/lessons';
+import Layout from "../layouts/Layout.astro";
+import { lessons } from "../lib/lessons";
 ---
 
 <Layout title="8086 Interactive Trainer - Aula">
   <div class="flex-1 flex flex-col md:flex-row">
     <!-- Sidebar -->
-    <aside class="w-full md:w-72 lg:w-80 bg-slate-800 border-b md:border-b-0 md:border-r border-slate-700 shrink-0 flex flex-col">
+    <aside
+      class="w-full md:w-72 lg:w-80 bg-slate-800 border-b md:border-b-0 md:border-r border-slate-700 shrink-0 flex flex-col"
+    >
       <!-- Filter Buttons -->
       <div class="flex gap-2 p-4 border-b border-slate-700">
         <button
@@ -34,32 +36,51 @@ import { lessons } from '../lib/lessons';
 
       <!-- Topic List -->
       <nav class="flex-1 overflow-y-auto p-2">
-        {lessons.map((lesson) => (
-          <button
-            class="topic-btn w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-700/50 hover:text-slate-100 transition-colors cursor-pointer mb-1"
-            data-topic={lesson.id}
-            data-category={lesson.category}
-            data-i18n={lesson.topicKey}
-          >
-            {lesson.category === 'register'
-              ? `${lesson.id.toUpperCase()} - ${lesson.title.es.split(' - ')[1]}`
-              : `${lesson.id.toUpperCase()} - ${lesson.title.es.split(' - ')[1]}`}
-          </button>
-        ))}
+        {
+          lessons.map((lesson) => (
+            <button
+              class="topic-btn w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-700/50 hover:text-slate-100 transition-colors cursor-pointer mb-1"
+              data-topic={lesson.id}
+              data-category={lesson.category}
+              data-i18n={lesson.topicKey}
+            >
+              {lesson.category === "register"
+                ? `${lesson.id.toUpperCase()} - ${lesson.title.es.split(" - ")[1]}`
+                : `${lesson.id.toUpperCase()} - ${lesson.title.es.split(" - ")[1]}`}
+            </button>
+          ))
+        }
       </nav>
     </aside>
 
     <!-- Content Panel -->
     <section class="flex-1 overflow-y-auto">
       <!-- Default state -->
-      <div id="classroom-default" class="flex items-center justify-center h-full p-8">
+      <div
+        id="classroom-default"
+        class="flex items-center justify-center h-full p-8"
+      >
         <div class="text-center max-w-md">
-          <div class="flex items-center justify-center w-16 h-16 rounded-full bg-slate-800 border border-slate-700 mx-auto mb-6">
-            <svg class="w-8 h-8 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7" />
+          <div
+            class="flex items-center justify-center w-16 h-16 rounded-full bg-slate-800 border border-slate-700 mx-auto mb-6"
+          >
+            <svg
+              class="w-8 h-8 text-slate-500"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                d="M9 5l7 7-7 7"></path>
             </svg>
           </div>
-          <h2 class="text-xl font-semibold text-slate-300 mb-2" data-i18n="classroom.select.title">
+          <h2
+            class="text-xl font-semibold text-slate-300 mb-2"
+            data-i18n="classroom.select.title"
+          >
             Selecciona un tema
           </h2>
           <p class="text-slate-500" data-i18n="classroom.select.desc">
@@ -69,102 +90,140 @@ import { lessons } from '../lib/lessons';
       </div>
 
       <!-- Lesson content (rendered for each lesson, hidden by default) -->
-      {lessons.map((lesson) => (
-        <div
-          id={`lesson-${lesson.id}`}
-          class="lesson-content hidden p-6 md:p-8 lg:p-10 max-w-3xl animate-fade-in"
-          data-lesson-id={lesson.id}
-        >
-          <div class="mb-8">
-            <span class={`inline-block px-2.5 py-1 rounded text-xs font-medium mb-4 ${
-              lesson.category === 'register'
-                ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/20'
-                : 'bg-violet-500/10 text-violet-400 border border-violet-500/20'
-            }`}>
-              {lesson.category === 'register' ? 'Registro' : 'Instruccion'}
-            </span>
-            <h1 class="text-2xl md:text-3xl font-bold text-slate-100" data-lesson-title={lesson.id}>
-              {lesson.title.es}
-            </h1>
-          </div>
-
-          <div class="space-y-4 mb-8">
-            {lesson.paragraphs.es.map((paragraph, index) => (
-              <p
-                class="text-slate-300 leading-relaxed"
-                data-lesson-paragraph={`${lesson.id}-${index}`}
-              >
-                {paragraph}
-              </p>
-            ))}
-          </div>
-
-          <div class="mb-8">
-            <h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-3" data-lesson-example-label={lesson.id} data-i18n="classroom.example">
-              Ejemplo
-            </h3>
-            <pre class="bg-slate-950 border border-slate-700 rounded-lg p-4 overflow-x-auto"><code class="text-sm font-mono text-cyan-300 leading-relaxed">{lesson.codeExample}</code></pre>
-          </div>
-
-          <div class="mb-8">
-            <h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-3" data-lesson-internal-label={lesson.id} data-i18n="classroom.internal">
-              Que sucede internamente
-            </h3>
-            <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-4">
-              <p class="text-slate-300 leading-relaxed" data-lesson-explanation={lesson.id}>
-                {lesson.codeExplanation.es}
-              </p>
-            </div>
-          </div>
-
-          <a
-            href={lesson.practiceLink}
-            class="inline-flex items-center gap-2 px-6 py-3 bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 rounded-lg font-medium hover:bg-cyan-500/20 hover:border-cyan-500/50 transition-colors"
-            data-i18n="classroom.practice.btn"
+      {
+        lessons.map((lesson) => (
+          <div
+            id={`lesson-${lesson.id}`}
+            class="lesson-content hidden p-6 md:p-8 lg:p-10 max-w-3xl animate-fade-in"
+            data-lesson-id={lesson.id}
           >
-            Practicar este tema
-          </a>
-        </div>
-      ))}
+            <div class="mb-8">
+              <span
+                class={`inline-block px-2.5 py-1 rounded text-xs font-medium mb-4 ${
+                  lesson.category === "register"
+                    ? "bg-cyan-500/10 text-cyan-400 border border-cyan-500/20"
+                    : "bg-violet-500/10 text-violet-400 border border-violet-500/20"
+                }`}
+              >
+                {lesson.category === "register" ? "Registro" : "Instruccion"}
+              </span>
+              <h1
+                class="text-2xl md:text-3xl font-bold text-slate-100"
+                data-lesson-title={lesson.id}
+              >
+                {lesson.title.es}
+              </h1>
+            </div>
+
+            <div class="space-y-4 mb-8">
+              {lesson.paragraphs.es.map((paragraph, index) => (
+                <p
+                  class="text-slate-300 leading-relaxed"
+                  data-lesson-paragraph={`${lesson.id}-${index}`}
+                >
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+
+            <div class="mb-8">
+              <h3
+                class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-3"
+                data-lesson-example-label={lesson.id}
+                data-i18n="classroom.example"
+              >
+                Ejemplo
+              </h3>
+              <pre class="bg-slate-950 border border-slate-700 rounded-lg p-4 overflow-x-auto">
+                <code class="text-sm font-mono text-cyan-300 leading-relaxed">
+                  {lesson.codeExample}
+                </code>
+              </pre>
+            </div>
+
+            <div class="mb-8">
+              <h3
+                class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-3"
+                data-lesson-internal-label={lesson.id}
+                data-i18n="classroom.internal"
+              >
+                Que sucede internamente
+              </h3>
+              <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-4">
+                <p
+                  class="text-slate-300 leading-relaxed"
+                  data-lesson-explanation={lesson.id}
+                >
+                  {lesson.codeExplanation.es}
+                </p>
+              </div>
+            </div>
+
+            <a
+              href={lesson.practiceLink}
+              class="inline-flex items-center gap-2 px-6 py-3 bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 rounded-lg font-medium hover:bg-cyan-500/20 hover:border-cyan-500/50 transition-colors"
+              data-i18n="classroom.practice.btn"
+            >
+              Practicar este tema
+            </a>
+          </div>
+        ))
+      }
     </section>
   </div>
 
   <script>
-    import { translations, type Language } from '../i18n/translations';
-    import { lessons } from '../lib/lessons';
+    import { translations, type Language } from "../i18n/translations";
+    import { lessons } from "../lib/lessons";
 
-    let currentFilter = 'all';
+    let currentFilter = "all";
     let currentTopic: string | null = null;
 
     function getLang(): Language {
-      return (localStorage.getItem('lang') as Language) || 'es';
+      return (localStorage.getItem("lang") as Language) || "es";
     }
 
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const topicBtns = document.querySelectorAll('.topic-btn');
-    const defaultPanel = document.getElementById('classroom-default');
-    const lessonPanels = document.querySelectorAll('.lesson-content');
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const topicBtns = document.querySelectorAll(".topic-btn");
+    const defaultPanel = document.getElementById("classroom-default");
+    const lessonPanels = document.querySelectorAll(".lesson-content");
 
     function setFilter(filter: string): void {
       currentFilter = filter;
 
       filterBtns.forEach((btn) => {
-        const btnFilter = btn.getAttribute('data-filter');
+        const btnFilter = btn.getAttribute("data-filter");
         if (btnFilter === filter) {
-          btn.classList.remove('bg-slate-700/50', 'text-slate-300', 'border-slate-600');
-          btn.classList.add('bg-cyan-500/20', 'text-cyan-400', 'border-cyan-500/30');
+          btn.classList.remove(
+            "bg-slate-700/50",
+            "text-slate-300",
+            "border-slate-600",
+          );
+          btn.classList.add(
+            "bg-cyan-500/20",
+            "text-cyan-400",
+            "border-cyan-500/30",
+          );
         } else {
-          btn.classList.remove('bg-cyan-500/20', 'text-cyan-400', 'border-cyan-500/30');
-          btn.classList.add('bg-slate-700/50', 'text-slate-300', 'border-slate-600');
+          btn.classList.remove(
+            "bg-cyan-500/20",
+            "text-cyan-400",
+            "border-cyan-500/30",
+          );
+          btn.classList.add(
+            "bg-slate-700/50",
+            "text-slate-300",
+            "border-slate-600",
+          );
         }
       });
 
       topicBtns.forEach((btn) => {
-        const category = btn.getAttribute('data-category');
-        if (filter === 'all' || category === filter) {
-          (btn as HTMLElement).style.display = '';
+        const category = btn.getAttribute("data-category");
+        if (filter === "all" || category === filter) {
+          (btn as HTMLElement).style.display = "";
         } else {
-          (btn as HTMLElement).style.display = 'none';
+          (btn as HTMLElement).style.display = "none";
         }
       });
     }
@@ -172,25 +231,25 @@ import { lessons } from '../lib/lessons';
     function showTopic(topicId: string): void {
       currentTopic = topicId;
 
-      if (defaultPanel) defaultPanel.classList.add('hidden');
+      if (defaultPanel) defaultPanel.classList.add("hidden");
 
       lessonPanels.forEach((panel) => {
-        const panelId = panel.getAttribute('data-lesson-id');
+        const panelId = panel.getAttribute("data-lesson-id");
         if (panelId === topicId) {
-          panel.classList.remove('hidden');
+          panel.classList.remove("hidden");
         } else {
-          panel.classList.add('hidden');
+          panel.classList.add("hidden");
         }
       });
 
       topicBtns.forEach((btn) => {
-        const btnTopic = btn.getAttribute('data-topic');
+        const btnTopic = btn.getAttribute("data-topic");
         if (btnTopic === topicId) {
-          btn.classList.add('bg-slate-700/70', 'text-cyan-400');
-          btn.classList.remove('text-slate-300');
+          btn.classList.add("bg-slate-700/70", "text-cyan-400");
+          btn.classList.remove("text-slate-300");
         } else {
-          btn.classList.remove('bg-slate-700/70', 'text-cyan-400');
-          btn.classList.add('text-slate-300');
+          btn.classList.remove("bg-slate-700/70", "text-cyan-400");
+          btn.classList.add("text-slate-300");
         }
       });
 
@@ -201,23 +260,29 @@ import { lessons } from '../lib/lessons';
       const lang = getLang();
 
       lessons.forEach((lesson) => {
-        const titleEl = document.querySelector(`[data-lesson-title="${lesson.id}"]`);
+        const titleEl = document.querySelector(
+          `[data-lesson-title="${lesson.id}"]`,
+        );
         if (titleEl) titleEl.textContent = lesson.title[lang];
 
         lesson.paragraphs[lang].forEach((text, index) => {
-          const pEl = document.querySelector(`[data-lesson-paragraph="${lesson.id}-${index}"]`);
+          const pEl = document.querySelector(
+            `[data-lesson-paragraph="${lesson.id}-${index}"]`,
+          );
           if (pEl) pEl.textContent = text;
         });
 
-        const explEl = document.querySelector(`[data-lesson-explanation="${lesson.id}"]`);
+        const explEl = document.querySelector(
+          `[data-lesson-explanation="${lesson.id}"]`,
+        );
         if (explEl) explEl.textContent = lesson.codeExplanation[lang];
       });
 
       topicBtns.forEach((btn) => {
-        const topicId = btn.getAttribute('data-topic');
+        const topicId = btn.getAttribute("data-topic");
         const lesson = lessons.find((l) => l.id === topicId);
         if (lesson) {
-          const key = btn.getAttribute('data-i18n');
+          const key = btn.getAttribute("data-i18n");
           if (key) {
             const translation = translations[lang]?.[key];
             if (translation) btn.textContent = translation;
@@ -227,24 +292,24 @@ import { lessons } from '../lib/lessons';
     }
 
     filterBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const filter = btn.getAttribute('data-filter');
+      btn.addEventListener("click", () => {
+        const filter = btn.getAttribute("data-filter");
         if (filter) setFilter(filter);
       });
     });
 
     topicBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const topicId = btn.getAttribute('data-topic');
+      btn.addEventListener("click", () => {
+        const topicId = btn.getAttribute("data-topic");
         if (topicId) showTopic(topicId);
       });
     });
 
-    window.addEventListener('langchange', () => {
+    window.addEventListener("langchange", () => {
       applyLessonTranslations();
     });
 
-    const urlHash = window.location.hash.replace('#', '');
+    const urlHash = window.location.hash.replace("#", "");
     if (urlHash) {
       const lesson = lessons.find((l) => l.id === urlHash);
       if (lesson) {
