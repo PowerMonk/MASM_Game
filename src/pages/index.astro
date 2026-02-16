@@ -1,26 +1,75 @@
 ---
-import '../styles/global.css';
-// Component Imports
-import Button from '../components/Button.astro';
-
-// Full Astro Component Syntax:
-// https://docs.astro.build/basics/astro-components/
+import Layout from '../layouts/Layout.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro + TailwindCSS</title>
-	</head>
+<Layout title="8086 Interactive Trainer">
+  <div class="flex-1 flex items-center justify-center px-4 py-12">
+    <div class="max-w-3xl w-full text-center">
+      <h1
+        class="text-4xl md:text-5xl font-bold text-slate-100 mb-4"
+        data-i18n="home.heading"
+      >
+        Bienvenido, estudiante
+      </h1>
+      <p
+        class="text-slate-300 text-lg md:text-xl mb-12 max-w-2xl mx-auto leading-relaxed"
+        data-i18n="home.subtitle"
+      >
+        Aprende como funcionan los registros de proposito general del Intel 8086
+        a traves de lecciones interactivas y practica guiada. Elige donde comenzar.
+      </p>
 
-	<body>
-		<div class="grid place-items-center h-screen content-center">
-			<Button>Tailwind Button in Astro!</Button>
-			<a href="/markdown-page" class="p-4 underline">Markdown is also supported...</a>
-		</div>
-	</body>
-</html>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto">
+        <!-- Classroom Card -->
+        <a
+          href="/classroom"
+          class="group block bg-slate-800 border border-slate-700 rounded-lg p-8 hover:border-cyan-500/50 hover:bg-slate-800/80 transition-all duration-200"
+        >
+          <div class="flex items-center justify-center w-14 h-14 rounded-lg bg-cyan-500/10 border border-cyan-500/20 mx-auto mb-5">
+            <svg class="w-7 h-7 text-cyan-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <h2
+            class="text-xl font-semibold text-slate-100 mb-3 group-hover:text-cyan-400 transition-colors"
+            data-i18n="home.classroom"
+          >
+            Aula
+          </h2>
+          <p
+            class="text-slate-400 text-sm leading-relaxed"
+            data-i18n="home.classroom.desc"
+          >
+            Explora los registros y las instrucciones fundamentales del 8086 con
+            explicaciones claras y ejemplos simples.
+          </p>
+        </a>
+
+        <!-- Practice Lab Card -->
+        <a
+          href="/practice"
+          class="group block bg-slate-800 border border-slate-700 rounded-lg p-8 hover:border-violet-500/50 hover:bg-slate-800/80 transition-all duration-200"
+        >
+          <div class="flex items-center justify-center w-14 h-14 rounded-lg bg-violet-500/10 border border-violet-500/20 mx-auto mb-5">
+            <svg class="w-7 h-7 text-violet-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <h2
+            class="text-xl font-semibold text-slate-100 mb-3 group-hover:text-violet-400 transition-colors"
+            data-i18n="home.practice"
+          >
+            Laboratorio de Practica
+          </h2>
+          <p
+            class="text-slate-400 text-sm leading-relaxed"
+            data-i18n="home.practice.desc"
+          >
+            Aplica lo aprendido resolviendo ejercicios interactivos paso a paso.
+          </p>
+        </a>
+      </div>
+    </div>
+  </div>
+</Layout>
+
